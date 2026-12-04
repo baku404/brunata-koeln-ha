@@ -1,22 +1,24 @@
-# BRUNATA-METRONA Cologne 1.0.1
+# BRUNATA-METRONA Cologne 1.1.0
 
-Branding and documentation update. Sensor behavior, authentication and historical-statistics logic are unchanged from 1.0.0.
+Adds previous-year own-consumption history from the portal's comparison chart, contributed by @Frogy76 in [PR #1](https://github.com/baku404/brunata-koeln-ha/pull/1).
 
 ## Changes
 
-- Replace the enlarged low-resolution favicon with a high-resolution, transparent symbol adaptation in 256/512 pixels.
-- Add the full portal wordmark and include all four icon/logo files in the release ZIP for Home Assistant's local branding support.
-- Document image provenance and third-party brand rights separately from the standard MIT code license.
-- Update repository links to baku404 and prioritize installation through a HACS custom repository.
+- Import complete January–December previous-year consumption into the existing monthly and average-daily statistics. The current year continues from the corrected prior-year closing sum, including when Recorder writes are still queued.
+- Skip incomplete prior years entirely. A gap must not overwrite previously stored history or replace a stored December total with a partial prefix as January's baseline.
+- Keep current sensors, property-average statistics, entity/statistic IDs and daily polling unchanged. No extra portal requests are required.
+- Add Marketplace installation instructions for Home Assistant 2026.11+, HACS instructions for earlier versions and a shared installation link. Manual ZIP installation remains a fallback.
 
 ## Installation and upgrade
 
-In HACS, add `https://github.com/baku404/brunata-koeln-ha` as a custom repository of type **Integration**. Download **BRUNATA-METRONA Cologne** and restart Home Assistant. For a new setup, add the integration under **Settings → Devices & services** and enter your portal credentials.
+On Home Assistant 2026.11+, open **Settings → Marketplace → Add from link**, enter `baku404/brunata-koeln-ha`, add the integration repository and install this release. On older versions, use HACS custom repositories with the full GitHub URL and type **Integration**.
 
-Existing users can update through HACS without removing their configured integration. Entity identities, credentials and existing statistics are retained. Manual ZIP installation remains a fallback.
+[Open repository in Marketplace / HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=baku404&repository=brunata-koeln-ha&category=integration)
 
-Local integration branding is supported by Home Assistant 2026.3 and later. HACS list-icon display depends on HACS branding support and caching; this release does not guarantee an icon in the HACS repository list.
+Existing users: take a backup, update the installed repository and restart Home Assistant. Keep the existing Devices & services entry; no removal or credential re-entry is needed. A complete previous year is reconciled on the first successful refresh.
 
-## Validation and limitations
+## Validation and limits
 
-Release checks cover lint, formatting, offline tests, metadata, packaging and hassfest. This branding update has not been separately deployed to the maintainer's live instance. Heating was previously live-verified; water retains synthetic-only coverage. Existing limitations in the [verification record](https://github.com/baku404/brunata-koeln-ha/blob/main/docs/VERIFICATION.md) continue to apply.
+Offline regression tests include a stateful simulated Recorder with queued writes for monthly/daily year boundaries, incomplete years, corrected totals and repeat imports. This is not a full HA runtime test. The contributor reports a live heating check on HA 2026.11; the maintainer has not separately deployed this release to a live instance. Water parsing retains synthetic-only coverage.
+
+Only the selected tenancy/default billing period and its displayed previous period are read. Incomplete previous years, older periods and previous-year property comparisons are not imported. Daily values are average monthly allocations, not measured daily consumption. See the [verification record](https://github.com/baku404/brunata-koeln-ha/blob/main/docs/VERIFICATION.md) for existing limitations.

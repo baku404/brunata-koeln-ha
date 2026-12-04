@@ -1,6 +1,6 @@
 # Verification and release readiness
 
-Reviewed: 2026-10-18. Local target: 1.0.0. Last deployed/verified build: 0.1.0.dev4 on Core 2026.10.2 / Python 3.14.6.
+Reviewed: 2026-12-04. Local target: 1.1.0. Last deployed/verified build: 0.1.0.dev4 on Core 2026.10.2 / Python 3.14.6.
 
 ## Completed
 
@@ -12,6 +12,13 @@ Reviewed: 2026-10-18. Local target: 1.0.0. Last deployed/verified build: 0.1.0.d
 - Offline transport/parser/history/entity-interface/recorder-orchestration regression tests, including real local TLS, DST/leap years, duplicates, revised sums and forecast-to-actual replacement.
 
 The 1.0.0 preparation additionally fixes forecast-only initial entity creation and uses a consistent refresh date for selection and allocation. This change is tested offline, not yet deployed.
+
+## 1.1.0 verification scope
+
+- Previous-period parsing and chaining originate in community PR #1 by @Frogy76. Its author reports a live heating check on HA 2026.11; this is contributor evidence, not a new maintainer live check.
+- Maintainer regression tests use a stateful Recorder double with queued writes. A previous year missing March, January or December never overwrites stored December or lowers January's baseline. Full corrections, repeated imports, zero consumption, unsorted input and independent property baselines are covered.
+- Incomplete previous years are skipped entirely; current-year imports continue with their stored baseline. No real account data are used in these tests.
+- Marketplace/HACS instructions are checked against the official Marketplace documentation. No maintainer Home Assistant deployment is performed as part of this release.
 
 ## Known validation gaps
 

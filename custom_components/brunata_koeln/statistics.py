@@ -1,6 +1,6 @@
 """Import external consumption statistics separately from entity recordings."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from functools import partial
 from zoneinfo import ZoneInfo
 
@@ -46,7 +46,7 @@ async def import_history(hass, entry, data):
             ),
         )
         # The previous billing period is imported first into the same IDs. Its
-        # closing sum is passed on directly: Recorder writes asynchronously, so
+        # complete closing sum is passed directly: Recorder writes asynchronously, so
         # reading it back in the same refresh could still return no rows.
         previous = {
             "": (readings.previous, monthly_statistics),
@@ -60,7 +60,7 @@ async def import_history(hass, entry, data):
         for suffix, source, builder, label in series:
             baseline = None
             prior_source, prior_builder = previous.get(suffix, ((), None))
-            if prior_source:
+            if _complete_year(prior_source, year - 1):
                 baseline = await _import_series(
                     hass,
                     entry,
@@ -84,6 +84,19 @@ async def import_history(hass, entry, data):
                 berlin,
                 baseline=baseline,
             )
+
+
+def _complete_year(source, year):
+    """Never replace stored history or its closing sum with a partial year.
+
+    A gap makes the builders stop early. That prefix is not a year-end total,
+    even if later months exist in the source. Require each calendar month once
+    before scheduling any prior-year Recorder writes.
+    """
+    months = [reading.month for reading in source if reading.month.year == year]
+    return len(months) == 12 and set(months) == {
+        date(year, month, 1) for month in range(1, 13)
+    }
 
 
 async def _import_series(

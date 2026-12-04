@@ -226,6 +226,11 @@ def parse_previous(source: str, medium: str) -> tuple[MonthlyReading, ...]:
     for point in points:
         if not isinstance(point, dict):
             raise PortalFormatError("Invalid previous period reading")
+        if "isHochrechnung" in point and not isinstance(point["isHochrechnung"], bool):
+            raise PortalFormatError("Invalid previous period estimate flag")
+        value = point.get("y")
+        if isinstance(value, (int, float)) and value < 0:
+            raise PortalFormatError("Invalid previous period consumption")
         if point.get("isHochrechnung") is True:
             continue
         timestamp = point.get("x")
@@ -241,7 +246,10 @@ def parse_previous(source: str, medium: str) -> tuple[MonthlyReading, ...]:
             raise PortalFormatError("Invalid reading date") from None
         if day.day != 1:
             raise PortalFormatError("Reading is not a monthly boundary")
-        earlier = datetime(day.year - 1, day.month, 1, tzinfo=BERLIN)
+        try:
+            earlier = datetime(day.year - 1, day.month, 1, tzinfo=BERLIN)
+        except ValueError:
+            raise PortalFormatError("Invalid previous period date") from None
         shifted.append(
             {
                 "x": int(earlier.timestamp() * 1000),

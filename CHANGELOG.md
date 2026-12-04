@@ -1,8 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.0] - 2026-12-04
 
 - Import the previous billing period from the monthly comparison chart into the own-consumption monthly and daily statistics, chaining its closing sum into the current year. The previous period is optional and never blocks current readings.
+
+- Require a complete January–December previous year before scheduling its imports: missing months cannot displace existing year-end totals or the next January baseline. Regression coverage uses queued Recorder writes for both monthly and daily series.
+- Document Marketplace installation for Home Assistant 2026.11+, retain HACS instructions for older versions and keep manual installation as a fallback.
+- Thanks to @Frogy76 for the previous-period contribution in PR #1.
 
 ## [1.0.1] - 2026-10-18
 

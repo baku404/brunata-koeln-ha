@@ -65,6 +65,16 @@ class PreviousPeriodParserTests(unittest.TestCase):
         )
         self.assertEqual(readings, ())
 
+    def test_invalid_optional_values_fail_closed(self):
+        for point in (
+            {"x": JANUARY, "y": -1},
+            {"x": JANUARY, "y": 1, "isHochrechnung": "false"},
+            {"x": JANUARY, "y": True},
+            {"x": JANUARY, "y": float("inf")},
+        ):
+            with self.subTest(point=point), self.assertRaises(PortalFormatError):
+                parse_previous(chart_with_previous([point]), "Heizung")
+
     def test_missing_or_ambiguous_series_fail_closed(self):
         broken = (
             chart_with_previous([{"y": 900}]),
