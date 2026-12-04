@@ -422,9 +422,10 @@ class BrunataClient:
                     readings[medium] = replace(
                         readings[medium], previous=parse_previous(source, medium)
                     )
-                except PortalFormatError:
-                    # Keep actual consumption when the optional prior period fails.
+                except PortalFormatError as error:
+                    # Parser exceptions contain fixed messages, never portal content.
                     self._diagnostics["previous_period_unavailable"] = True
+                    self._diagnostics["previous_period_reason"] = str(error)
             if include_comparison:
                 comparison_path = "/legacy/Uvi/Nutzer/LiegenschaftCompare"
                 advertised = any(

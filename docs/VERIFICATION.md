@@ -1,6 +1,6 @@
 # Verification and release readiness
 
-Reviewed: 2026-12-04. Local target: 1.1.0. Last deployed/verified build: 0.1.0.dev4 on Core 2026.10.2 / Python 3.14.6.
+Reviewed: 2026-12-04. Local target: 1.1.0. Last deployed/verified build: unpublished 1.1.0 candidate, upgraded from 1.0.1 on Core 2026.12.0 / Python 3.14.10 (Home Assistant OS 18.4).
 
 ## Completed
 
@@ -18,7 +18,11 @@ The 1.0.0 preparation additionally fixes forecast-only initial entity creation a
 - Previous-period parsing and chaining originate in community PR #1 by @Frogy76. Its author reports a live heating check on HA 2026.11; this is contributor evidence, not a new maintainer live check.
 - Maintainer regression tests use a stateful Recorder double with queued writes. A previous year missing March, January or December never overwrites stored December or lowers January's baseline. Full corrections, repeated imports, zero consumption, unsorted input and independent property baselines are covered.
 - Incomplete previous years are skipped entirely; current-year imports continue with their stored baseline. No real account data are used in these tests.
-- Marketplace/HACS instructions are checked against the official Marketplace documentation. No maintainer Home Assistant deployment is performed as part of this release.
+- Local ZIP upgrade from 1.0.1 to the unpublished 1.1.0 candidate was tested on 2026-12-04 via the existing configuration entry. Restarts and authenticated portal retrieval succeeded; the 24-hour refresh interval and all five heating entities were retained.
+- Before/after Recorder queries found the existing four current-year statistical series unchanged. The account returned no usable previous-period readings (`Previous period readings are missing`), so no previous-year rows were imported. This is not a live verification of previous-year backfill or a claim that the account has prior-year values.
+- Diagnostics now expose fixed previous-period parser reasons, month counts and import eligibility without portal response bodies or credentials.
+- Marketplace/HACS instructions are checked against the official Marketplace documentation. The candidate was installed locally, not through Marketplace; the Marketplace installation path remains untested end-to-end before publication.
+- The maintainer chose to proceed without a new full HA/database backup. The old integration program files were archived locally; this code-only archive does not restore statistics.
 
 ## Known validation gaps
 

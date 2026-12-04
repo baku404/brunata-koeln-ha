@@ -4,7 +4,7 @@
 
 Independent community integration for the [Cologne tenant portal](https://online.brunata-koeln.de/legacy/login). Not affiliated with BRUNATA-METRONA or Home Assistant.
 
-**Version 1.1.0.** Heating is live-verified on Home Assistant Core 2026.10.2 / Python 3.14.6. The maintainer test instance was last verified on 0.1.0.dev4. Review the [verification record and known gaps](docs/VERIFICATION.md).
+**Version 1.1.0 - release candidate, not yet published.** Upgrade from 1.0.1 was live-tested on Home Assistant Core 2026.12.0 / Python 3.14.10: five heating sensors remain available and existing statistics are preserved. This account did not provide previous-period readings, so previous-year backfill has offline regression coverage only in this maintainer test. See the [verification record and known gaps](docs/VERIFICATION.md).
 
 ## Sensors
 

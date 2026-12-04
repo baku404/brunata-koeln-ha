@@ -19,6 +19,6 @@ Existing users: take a backup, update the installed repository and restart Home 
 
 ## Validation and limits
 
-Offline regression tests include a stateful simulated Recorder with queued writes for monthly/daily year boundaries, incomplete years, corrected totals and repeat imports. This is not a full HA runtime test. The contributor reports a live heating check on HA 2026.11; the maintainer has not separately deployed this release to a live instance. Water parsing retains synthetic-only coverage.
+Offline regression tests include a stateful simulated Recorder with queued writes for monthly/daily year boundaries, incomplete years, corrected totals and repeat imports. This is not a full HA runtime test. The contributor reports a live heating check on HA 2026.11. The maintainer tested a local upgrade from 1.0.1 on HA 2026.12.0 / Python 3.14.10: all five heating sensors and the four existing statistical series were retained. This account returned no previous-period readings, so the maintainer did not live-verify previous-year backfill. The Marketplace installation path has not been tested end-to-end. Water parsing retains synthetic-only coverage.
 
 Only the selected tenancy/default billing period and its displayed previous period are read. Incomplete previous years, older periods and previous-year property comparisons are not imported. Daily values are average monthly allocations, not measured daily consumption. See the [verification record](https://github.com/baku404/brunata-koeln-ha/blob/main/docs/VERIFICATION.md) for existing limitations.
